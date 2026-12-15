@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tote: an MCP server for Amazon shopping</title>
 <meta name="description" content="Tote is an MCP server for Amazon shopping. Search with photos, fill your real cart, track orders, watch prices, and place an order once you confirm it.">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#fafaf9">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tote: an MCP server for Amazon shopping">
@@ -22,227 +22,78 @@
 <link rel="preload" href="/tote/fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/tote/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tote/site.css">
-<script src="/tote/site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Tote, top of page">
-      <svg viewBox="40 56 168 148" aria-hidden="true"><defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f07c14"/></linearGradient></defs><path d="M52 70h22l20 86h86l16-62H86" fill="none" stroke="#1f2328" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="186" r="12" fill="#1f2328"/><circle cx="168" cy="186" r="12" fill="#1f2328"/><path d="M146 104l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="url(#or)"/></svg>
-      Tote
-    </a>
-    <div class="nl">
-      <a href="#search">Search</a>
-      <a href="#buying">How buying works</a>
-      <a href="#phone">Phone</a>
-      <a href="#tools">Tools</a>
-      <a href="https://github.com/Frostn1/tote">GitHub</a>
-    </div>
-    <a class="nb" href="#install">Install</a>
-  </div>
-</nav>
-
-<main id="main">
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1>Shop Amazon from Claude. Nothing is bought until you say yes.</h1>
-      <p class="sub">Tote is an MCP server for Amazon shopping. Search, including by photo, fill your real cart, check orders and tracking, and set price watches. When you want to buy, you approve a confirmation with the items, address, card and total first.</p>
-      <div class="cta">
-        <a class="dl" href="#install">Install Tote <span>1.1.0</span></a>
-        <p class="meta">Runs on your computer · Free, MIT</p>
-      </div>
-      <aside class="notice" aria-label="Read this first">
-        <p><b>Not affiliated with Amazon.</b> "Amazon" is a trademark of Amazon.com, Inc., named only to describe what this works with.</p>
-        <p><b>Amazon's <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=508088">Conditions of Use</a> apply to you, and they restrict automated access.</b> Amazon may challenge, sign out or block agents like this one. Use it for your own shopping, at human pace, at your own risk. If Amazon asks you to stop, stop using it.</p>
-      </aside>
-    </div>
-    <figure class="phone">
-      <video id="demo" src="/tote/img/demo.mp4" poster="/tote/img/demo-poster.jpg" width="1080" height="1920" muted loop playsinline controls preload="metadata" aria-label="Demo: a photo of a pen, the matching Amazon product card, add to cart, and the order card that waits for you to press Place order."></video>
-      <figcaption>The demo uses a guest cart and a placeholder address and card. No order was placed.</figcaption>
-    </figure>
-  </div>
+<header class="top">
+  <a class="brand" href="/tote/"><img src="/tote/img/logo.svg" alt="" width="26" height="23">Tote</a>
+  <nav aria-label="Main">
+    <a href="#install">Install</a>
+    <a href="#phone">Phone</a>
+    <a href="https://github.com/Frostn1/tote">GitHub</a>
+  </nav>
 </header>
 
-<section class="sec shot rv" id="search" aria-labelledby="search-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="search-h">Results come back as cards</h2>
-      <p class="lede">Photos, prices, ratings, and a <b>+ Cart</b> button on each one.</p>
+<main>
+  <section class="hero">
+    <div class="copy">
+      <h1>Shop Amazon from Claude</h1>
+      <p>Tote is an MCP server for Amazon. It searches, fills your real cart, tracks orders and watches prices. It only places an order after you approve it.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Install</a>
+        <code>bunx @frostn/tote</code>
+      </div>
+      <p class="small">Free and open source. Runs on your computer with your own Amazon sign-in.</p>
     </div>
-    <figure class="frame">
-      <img src="/tote/img/search.png" width="1940" height="1320" loading="lazy" alt="Search results for fountain pen shown as product cards in Claude, each with a photo, price, rating, a Details button and an orange + Cart button.">
+    <figure class="phone">
+      <img src="/tote/img/duet-orders.jpg" alt="Claude on a phone answering &quot;Where are my amazon orders&quot; with Tote order cards: Track and Buy again on each" width="1206" height="1345">
     </figure>
-    <p class="cap"><b>Ask in your own words.</b> "Find me good gel pens under $15 and add the best one to my cart." Send a photo and say "find this shirt". Price filters, sorting and paging are built in. In apps that support MCP Apps, such as Claude on the web, desktop and phone, results show as cards. Elsewhere you get text and images.</p>
-  </div>
-</section>
+  </section>
 
-<section class="sec shot rv" aria-labelledby="product-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="product-h">Pick the exact version</h2>
-      <p class="lede">Size and colour options, with that version's price and stock.</p>
-    </div>
-    <figure class="frame">
-      <img src="/tote/img/product.png" width="1940" height="912" loading="lazy" alt="A product card for a gold fountain pen with colour and nib options, rating, stock, an Add to cart button and an Open on Amazon button.">
-    </figure>
-    <p class="cap"><b>Say "medium, navy" and it picks those options.</b> Then "add it". The cart is your real Amazon cart, so what the agent adds is what you see on Amazon.</p>
-  </div>
-</section>
+  <section class="wide">
+    <h2>Search, even from a photo</h2>
+    <p>Ask for "gel pens under $15" or send a picture. Results come back with photos, prices and ratings.</p>
+    <div class="shot"><img src="/tote/img/search.png" alt="Search results for fountain pen shown as product cards in Claude" width="1936" height="1316" loading="lazy"></div>
+  </section>
 
-<section class="sec buy rv" id="buying" aria-labelledby="buy-h">
-  <div class="wrap two">
-    <div>
-      <h2 id="buy-h">How buying works</h2>
-      <p class="lede">The agent can ask to buy. Only you can say yes.</p>
-    </div>
-    <ol class="steps">
-      <li><span class="n">1</span><p>The agent ticks the cart items and asks to buy. Tote reads Amazon's real order page: items, address, card (brand and last 4 digits), delivery and total.</p></li>
-      <li><span class="n">2</span><p><b>Your app shows you a confirmation with those details.</b> The order is placed only if you accept it there.</p></li>
-      <li><span class="n">3</span><p>Where an app can't show a confirmation, the order card shows a 6-digit code that only you can see, because the code never goes to the model. You type "confirm 123456". It works once, lasts 10 minutes and allows 3 tries.</p></li>
-      <li><span class="n">4</span><p>Before placing anything it re-reads the order page. If the total or the items changed, it stops. It sends exactly one place-order request.</p></li>
-    </ol>
-  </div>
-  <div class="wrap">
-    <p class="aside">Search, cart, orders, tracking and price watches never buy. You can always cancel in Amazon, Your Orders.</p>
-  </div>
-</section>
+  <section class="wide">
+    <h2>Pick the exact version</h2>
+    <p>Say "medium, navy" and it picks those options, with that version's price and stock.</p>
+    <div class="shot"><img src="/tote/img/product.png" alt="Product details with colour and nib options for a fountain pen" width="1936" height="908" loading="lazy"></div>
+  </section>
 
-<section class="sec rows" aria-label="More about Tote">
-  <div class="wrap">
-    <div class="row rv">
-      <h2>Runs on your computer</h2>
-      <p>Tote runs locally with your own Amazon sign-in. Your session stays in a file on your computer, and nothing goes through a third-party server. Requests go only to Amazon, plus the tunnel when you use it from your phone.</p>
+  <section class="split">
+    <div class="copy">
+      <h2>You approve every order</h2>
+      <p>When you want to buy, Tote shows the items, address, card and total. Nothing is ordered until you press Place order.</p>
     </div>
-    <div class="row rv">
-      <h2>You sign in, not the agent</h2>
-      <p>A browser window opens on Amazon's real sign-in page and you sign in there. The agent never sees your password. Without a sign-in, everything works on a guest cart, which moves into your account cart when you sign in.</p>
-    </div>
-    <div class="row rv">
-      <h2>Says it's an AI agent</h2>
-      <p>Every request carries a tag saying it comes from an AI shopping agent, and the tag can't be turned off. Requests are throttled to human pace. It never tries to get past a CAPTCHA or bot check. If Amazon challenges a request, it says so and stops.</p>
-    </div>
-    <div class="row rv">
-      <h2>Orders, tracking, price watches</h2>
-      <p>"Where's my package?" "Reorder the coffee filters." "Tell me when the Lamy Safari drops under $25." Recent orders, Buy again, tracking and price-drop alerts are all tools the agent can call.</p>
-    </div>
-  </div>
-</section>
+    <video id="demo" src="/tote/img/demo.mp4" poster="/tote/img/order-poster.jpg" muted loop playsinline preload="none" width="320" height="569" aria-label="Demo: a photo of a pen, the matching product, add to cart, and the order waiting for approval"></video>
+  </section>
 
-<section class="sec inst rv" id="install" aria-labelledby="inst-h">
-  <div class="wrap two">
-    <div>
-      <h2 id="inst-h">Install Tote</h2>
-      <p class="lede">You need <a class="ul" href="https://bun.sh">Bun</a>. Version <span class="num">1.1.0</span> on npm as <span class="num">@frostn/tote</span>.</p>
-    </div>
-    <div>
-      <h3>Claude Code</h3>
-      <div class="cmds">
-        <button class="c copy" type="button" data-copy="claude mcp add -s user tote -- bunx @frostn/tote" aria-label="Copy the command claude mcp add -s user tote -- bunx @frostn/tote"><code>claude mcp add -s user tote -- bunx @frostn/tote</code><span class="what">add the server</span><span class="done" aria-hidden="true">Copied</span></button>
-      </div>
+  <section class="install" id="install">
+    <h2>Install</h2>
+    <p>You need <a href="https://bun.sh">Bun</a>. In Claude Code:</p>
+    <pre><code>claude mcp add -s user tote -- bunx @frostn/tote</code></pre>
+    <p>Claude Desktop, Cursor and most other apps:</p>
+    <pre><code>{ "mcpServers": { "tote": { "command": "bunx", "args": ["@frostn/tote"] } } }</code></pre>
+    <p>Sign in once. Amazon's own sign-in page opens and the agent never sees your password.</p>
+    <pre><code>bunx playwright install chromium
+bunx @frostn/tote signin</code></pre>
+  </section>
 
-      <h3>Claude Desktop, Cursor and most other apps</h3>
-      <p class="next first">Add this to the app's MCP config. In Claude Desktop: Settings, Developer, Edit Config.</p>
-      <pre class="json"><code>{
-  "mcpServers": {
-    "tote": {
-      "command": "bunx",
-      "args": ["@frostn/tote"]
-    }
-  }
-}</code></pre>
-      <p class="next">If the app can't find <code>bunx</code>, use its full path, such as <code>/Users/you/.bun/bin/bunx</code>.</p>
-
-      <h3>Sign in once</h3>
-      <div class="cmds">
-        <button class="c copy" type="button" data-copy="bunx playwright install chromium" aria-label="Copy the command bunx playwright install chromium"><code>bunx playwright install chromium</code><span class="what">the browser it signs in with</span><span class="done" aria-hidden="true">Copied</span></button>
-        <button class="c copy" type="button" data-copy="bunx @frostn/tote signin" aria-label="Copy the command bunx @frostn/tote signin"><code>bunx @frostn/tote signin</code><span class="what">opens Amazon's sign-in page</span><span class="done" aria-hidden="true">Copied</span></button>
-      </div>
-      <p class="next">Or ask your agent to "sign me in to Amazon".</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec inst rv" id="phone" aria-labelledby="phone-h">
-  <div class="wrap two">
-    <div>
-      <h2 id="phone-h">Use it from your phone</h2>
-      <p class="lede">Your computer runs the server. Claude on the web and phone connects to it as a custom connector.</p>
-    </div>
-    <div>
-      <div class="cmds">
-        <button class="c copy" type="button" data-copy="bunx @frostn/tote serve" aria-label="Copy the command bunx @frostn/tote serve"><code>bunx @frostn/tote serve</code><span class="what">prints a private URL</span><span class="done" aria-hidden="true">Copied</span></button>
-      </div>
-      <ol class="plain">
-        <li>Install <a class="ul" href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/">cloudflared</a> on your computer, then run <code>serve</code>.</li>
-        <li>On claude.ai, open Settings, Connectors, Add custom connector, and paste the URL.</li>
-        <li>It now works in the Claude iPhone and Android apps too. To sign in from the phone, ask Claude to "sign me in to Amazon" and you get a one-time link to Amazon's real sign-in page.</li>
-      </ol>
-      <p class="next">The URL contains a random secret, so don't share it. The computer has to stay on and awake while you use it. <a href="https://github.com/Frostn1/tote#use-it-from-your-phone">Fixed URLs in the README</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="sec tools rv" id="tools" aria-labelledby="tools-h">
-  <div class="wrap two">
-    <div>
-      <h2 id="tools-h">Tools</h2>
-      <p class="lede">Every tool is also a command: <span class="num">bunx @frostn/tote help</span></p>
-    </div>
-    <dl class="tl">
-      <div><dt><code>amazon_search</code></dt><dd>results with photos, prices and ratings</dd></div>
-      <div><dt><code>amazon_product</code> <code>amazon_variant</code></dt><dd>details for any product, and the exact version's price and stock</dd></div>
-      <div><dt><code>amazon_cart_*</code></dt><dd>add, view, remove, and tick which items to buy</dd></div>
-      <div><dt><code>amazon_order_preview</code></dt><dd>address, card, delivery and total, read-only</dd></div>
-      <div><dt><code>amazon_order_buy</code> <code>amazon_order_confirm</code></dt><dd>buy, with your confirmation</dd></div>
-      <div><dt><code>amazon_orders</code> <code>amazon_track</code></dt><dd>recent orders, Buy again, where's my package</dd></div>
-      <div><dt><code>amazon_watch</code></dt><dd>price-drop alerts</dd></div>
-      <div><dt><code>amazon_signin</code></dt><dd>sign-in and session</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec faq rv" id="faq" aria-labelledby="faq-h">
-  <div class="wrap two">
-    <h2 id="faq-h">Questions</h2>
-    <div>
-      <details>
-        <summary>Can it buy something without me?</summary>
-        <p>No. An order is placed only after you accept a confirmation that shows the items, address, card and total, or type a one-time code only you can see. If the total or items change before placing, it stops.</p>
-      </details>
-      <details>
-        <summary>Where does my Amazon session live?</summary>
-        <p>In <code>~/.amazon-agent/session.json</code> on your computer, readable only by your user. Nothing is sent anywhere except Amazon, plus the tunnel when you use <code>serve</code> or the sign-in link.</p>
-      </details>
-      <details>
-        <summary>Which Amazon stores does it work with?</summary>
-        <p>amazon.com by default, and amazon.co.uk with <code>AMAZON_MARKETPLACE=uk</code>.</p>
-      </details>
-      <details>
-        <summary>Is it from Amazon?</summary>
-        <p>No. Tote is not affiliated with, endorsed by or sponsored by Amazon. Amazon's <a class="ul" href="https://www.amazon.com/gp/help/customer/display.html?nodeId=508088">Conditions of Use</a> apply to you when you use it.</p>
-      </details>
-      <details>
-        <summary>Is it free?</summary>
-        <p>Yes. Tote is open source under the MIT license, with no warranty. The source is on GitHub.</p>
-      </details>
-    </div>
-  </div>
-</section>
+  <section class="install" id="phone">
+    <h2>On your phone</h2>
+    <p>Run this on your computer, then paste the URL it prints into claude.ai under Settings, Connectors, Add custom connector. It then works in the Claude phone apps and Claude Duet.</p>
+    <pre><code>bunx @frostn/tote serve</code></pre>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Tote <span class="num">1.1.0</span>, <a href="https://github.com/Frostn1/tote/blob/main/LICENSE">MIT</a> · Not affiliated with Amazon</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/Frostn1/tote">GitHub</a>
-      <a href="https://www.npmjs.com/package/@frostn/tote">npm</a>
-      <a href="https://github.com/Frostn1/tote/blob/main/TERMS.md">Terms</a>
-      <a href="https://github.com/Frostn1/tote/blob/main/CHANGELOG.md">Changelog</a>
-    </nav>
-  </div>
+  <p>Not affiliated with Amazon. "Amazon" is a trademark of Amazon.com, Inc. Amazon's <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=508088">Conditions of Use</a> apply to you and restrict automated access, so use it for your own shopping, at human pace. If Amazon asks you to stop, stop using it.</p>
+  <p class="links"><a href="https://github.com/Frostn1/tote">GitHub</a><a href="https://www.npmjs.com/package/@frostn/tote">npm</a><a href="https://creste.dev">Creste</a><span>MIT license</span></p>
 </footer>
+<script>
+(function(){var v=document.getElementById("demo");if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();p&&p.catch&&p.catch(function(){})}else v.pause()})},{threshold:.4}).observe(v)})();
+</script>
 </body>
 </html>
